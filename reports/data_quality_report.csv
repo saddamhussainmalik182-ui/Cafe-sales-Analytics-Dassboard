@@ -1,0 +1,25 @@
+Issue,Where,Rows affected,% of rows,Severity,Planned action
+Missing or invalid values,Location,3961,39.61,High,Label missing/invalid as 'Unknown'
+Missing or invalid values,Payment Method,3178,31.78,High,Label missing/invalid as 'Unknown'
+Missing or invalid values,Item,969,9.69,Medium,Label missing/invalid as 'Unknown'
+Missing or invalid values,Price Per Unit,533,5.33,Medium,"Rebuild from Total / Quantity where possible, else leave empty"
+Missing or invalid values,Total Spent,502,5.02,Medium,"Rebuild as Quantity x Price where possible, else leave empty"
+Missing or invalid values,Quantity,479,4.79,Medium,"Rebuild from Total / Price where possible, else leave empty"
+Missing or invalid values,Transaction Date,460,4.6,Medium,Drop rows with no valid date (cannot be placed in time)
+Missing or invalid values,Transaction ID,0,0.0,None,Keep
+Duplicate rows,All columns,0,0.0,None,Remove exact duplicates
+Duplicate Transaction IDs,Transaction ID,0,0.0,None,Keep the first record of each ID
+Wrong data type,Quantity,341,3.41,Medium,Convert to number; invalid text becomes empty
+Wrong data type,Price Per Unit,354,3.54,Medium,Convert to number; invalid text becomes empty
+Wrong data type,Total Spent,329,3.29,Medium,Convert to number; invalid text becomes empty
+Wrong data type,Transaction Date,301,3.01,Medium,Convert to date; invalid text becomes empty
+Impossible / suspicious value,Quantity is zero or negative,0,0.0,None,"Review, then correct or flag in Stage 4"
+Impossible / suspicious value,Quantity is not a whole number,0,0.0,None,"Review, then correct or flag in Stage 4"
+Impossible / suspicious value,Price per unit is zero or negative,0,0.0,None,"Review, then correct or flag in Stage 4"
+Impossible / suspicious value,Total spent is negative,0,0.0,None,"Review, then correct or flag in Stage 4"
+Impossible / suspicious value,Total is 0 but quantity and price are positive,0,0.0,None,"Review, then correct or flag in Stage 4"
+Impossible / suspicious value,Total differs from Quantity x Price (non-zero totals),0,0.0,None,"Review, then correct or flag in Stage 4"
+Impossible / suspicious value,Transaction date is in the future,0,0.0,None,"Review, then correct or flag in Stage 4"
+Outliers (IQR rule),Quantity,0,0.0,None,Check if real; keep if valid
+Outliers (IQR rule),Price Per Unit,0,0.0,None,Check if real; keep if valid
+Outliers (IQR rule),Total Spent,259,2.59,Medium,Check if real; keep if valid

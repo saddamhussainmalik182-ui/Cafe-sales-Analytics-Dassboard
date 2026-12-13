@@ -1,0 +1,17 @@
+Step,Issue,Action,Count,Unit
+1,Extra spaces around values,Trimmed spaces,0,cells
+2,Placeholder text (ERROR / UNKNOWN / blank),Converted to real missing values,3256,cells
+3a,Fully duplicated rows,Removed (kept first),0,rows
+3b,Repeated Transaction ID,Removed (kept first),0,rows
+4,Same category spelled differently (case),Unified to the most common spelling,0,cells
+5,Non-numeric text in number columns,Converted to numbers; bad text became missing,0,cells
+6,"Impossible values (quantity <= 0 or fractional, price/total <= 0)",Set to missing for rebuilding,479,cells
+7a,Missing price,"Filled from item menu price (Cake 3, Coffee 2, Cookie 1, Juice 3, Salad 5, Sandwich 4, Smoothie 4, Tea 1.5)",479,cells
+7b,Missing total,Calculated as Quantity x Price,479,cells
+7c,Total different from Quantity x Price,Replaced by Quantity x Price,0,cells
+7d,Missing quantity,Calculated as Total / Price (whole numbers only),456,cells
+7e,Missing price (still),Calculated as Total / Quantity,48,cells
+8a,Date text that is not a date,Set to missing,0,cells
+8b,Dates in the future,Set to missing,0,cells
+8c,Sales with no valid date,Kept; excluded from month/weekday charts only,460,rows
+9,Missing item / payment method / location,Labelled 'Unknown',8108,cells

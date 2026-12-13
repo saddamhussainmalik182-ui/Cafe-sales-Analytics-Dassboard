@@ -5,7 +5,7 @@ Missing or invalid values,Item,969,9.69,Medium,Label missing/invalid as 'Unknown
 Missing or invalid values,Price Per Unit,533,5.33,Medium,"Rebuild from Total / Quantity where possible, else leave empty"
 Missing or invalid values,Total Spent,502,5.02,Medium,"Rebuild as Quantity x Price where possible, else leave empty"
 Missing or invalid values,Quantity,479,4.79,Medium,"Rebuild from Total / Price where possible, else leave empty"
-Missing or invalid values,Transaction Date,460,4.6,Medium,Drop rows with no valid date (cannot be placed in time)
+Missing or invalid values,Transaction Date,460,4.6,Medium,"Keep the sale, leave date empty (skipped only in month/weekday charts)"
 Missing or invalid values,Transaction ID,0,0.0,None,Keep
 Duplicate rows,All columns,0,0.0,None,Remove exact duplicates
 Duplicate Transaction IDs,Transaction ID,0,0.0,None,Keep the first record of each ID

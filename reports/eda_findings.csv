@@ -1,0 +1,8 @@
+Question,Business question,Finding
+Q1,Which items earn the most revenue / sell the most units?,Salad earns the most (21.5% of item revenue) and but Coffee sells the most units; Cookie earns the least (4.0%).
+Q2,How does revenue change month by month?,"2023-06 is the best month (7,353.00) and 2023-02 the weakest (6,644.00); the best month earns 11% more."
+Q3,Which weekday is the busiest?,"Sales are fairly even across the week: the busiest day (Thursday) is only 6% above the quietest (Wednesday), so there is no strong weekday pattern."
+Q4,Which payment methods are used most?,Payment methods are used almost equally (each between 33% and 34% of sales); 67% of customers pay cashless (card or digital wallet).
+Q5,Do in-store and takeaway sales differ?,"In-store and takeaway are about equal: In-store earns only 2.3% more, and average sales differ by 2.6%, so neither channel clearly outperforms."
+Q6,Average spend per sale and what lifts it?,The average sale is 8.93. Salad lifts it most (15.14 per sale) and Cookie least (2.97).
+Q7,How reliable is the data?,"Only 36% of sales are fully complete. 'Location' is the weakest field (39.6% unknown), so results by location describe known sales only."

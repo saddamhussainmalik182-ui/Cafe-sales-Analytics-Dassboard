@@ -6,3 +6,4 @@ plotly
 streamlit
 openpyxl
 ipykernel
+nbformat

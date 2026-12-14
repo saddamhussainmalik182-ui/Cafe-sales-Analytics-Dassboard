@@ -1,0 +1,12 @@
+#,Chart,Takeaway,Image file
+1,Revenue by item,Salad earns the most (22% of item revenue) and Cookie the least (4%).,01_revenue_by_item.png
+2,Share of revenue by product group,Drinks is the biggest product group with 45% of revenue.,02_revenue_by_group.png
+3,Average sale by item,Salad has the highest average sale (15.14) and Cookie the lowest (2.97).,03_average_sale_by_item.png
+4,Monthly revenue,2023-06 is the best month and 2023-02 the weakest; the best month earns 11% more.,04_monthly_revenue.png
+5,"Average revenue per day, by weekday","Sales are even across the week: Thursday, the busiest day, is only 6% above Wednesday.",05_weekday_revenue.png
+6,Share of sales by payment method,Payment methods are used almost equally; 67% of customers pay cashless.,06_payment_share.png
+7,Revenue by product group and location,In-store and takeaway are about equal in revenue (In-store leads by only 3.4%).,07_location_by_group.png
+8,How big is a typical sale?,"Half of all sales are 8.00 or less; the average is 8.93, pulled up by a few larger orders.",08_sale_size.png
+9,Sale size by basket size,The typical sale rises from 3.00 for 1 unit to 15.00 for 4+ units.,09_basket_box.png
+10,Revenue by item and weekday,"The strongest single combination is Salad on Saturday (2,550 revenue).",10_item_weekday_heatmap.png
+11,How reliable is the data?,Only 36% of sales are fully complete; Location is the weakest field.,11_data_completeness.png

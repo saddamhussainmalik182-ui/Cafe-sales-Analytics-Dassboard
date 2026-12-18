@@ -5,5 +5,4 @@ seaborn
 plotly
 streamlit
 openpyxl
-ipykernel
 nbformat

@@ -351,19 +351,43 @@ def to_matplotlib(chart: ChartData):
 
 
 # ---------- Renderer 2: Plotly (interactive, for the dashboard) ----------
-def to_plotly(chart: ChartData):
-    """Return an interactive Plotly figure with the same title, takeaway and numbers."""
+DARK = {"primary": "#F4A261", "secondary": "#B9824A", "accent": "#7FC8D6", "text": "#F2F2F2",
+        "muted": "#A8A8A8", "grid": "#3C3C3C", "heat_low": "#3A332C", "template": "plotly_dark",
+        "series": ["#F4A261", "#FAD2A5", "#7FC8D6", "#8C8C8C"]}
+LIGHT = {"primary": PRIMARY, "secondary": SECONDARY, "accent": ACCENT, "text": TEXT,
+         "muted": MUTED, "grid": GRID, "heat_low": HEAT_LOW, "template": "plotly_white",
+         "series": SERIES_COLORS}
+
+
+def to_plotly(chart: ChartData, dark: bool = False, donut: bool = False):
+    """Return an interactive Plotly figure with the same title, takeaway and numbers.
+
+    dark=True uses the dark dashboard colours. donut=True draws bar-type charts as a donut.
+    """
     import plotly.graph_objects as go
 
+    pal = DARK if dark else LIGHT
     fig = go.Figure()
     data, kind = chart.data, chart.kind
     show_legend = False
+    is_donut = False
 
     if kind in ("barh", "bar"):
         labels, values = [str(i) for i in data.index], [float(v) for v in data.values]
         texts = [_label(v, chart) for v in values]
-        colors = _bar_colors(labels, chart)
-        if kind == "barh":
+        if not chart.highlight:
+            colors = [pal["primary"]] * len(labels)
+        else:
+            colors = [pal["primary"] if label in chart.highlight else pal["secondary"] for label in labels]
+        if donut:
+            is_donut = True
+            fig.add_trace(go.Pie(labels=labels, values=values, hole=0.55, sort=False,
+                                 marker=dict(colors=(pal["series"] + [pal["secondary"], "#6E6E6E"] * 3)[:len(labels)],
+                                             line=dict(color="#262626" if dark else "white", width=2)),
+                                 textinfo="label+percent", textposition="outside",
+                                 hovertemplate="%{label}: %{value:,.0f} (%{percent})<extra></extra>"))
+            show_legend = False
+        elif kind == "barh":
             fig.add_trace(go.Bar(x=values, y=labels, orientation="h", marker_color=colors, text=texts,
                                  textposition="outside", cliponaxis=False, hovertemplate="%{y}: %{text}<extra></extra>"))
             fig.update_yaxes(autorange="reversed")  # first item on top
@@ -374,41 +398,47 @@ def to_plotly(chart: ChartData):
     elif kind == "line":
         labels, values = [str(i) for i in data.index], [float(v) for v in data.values]
         sizes = [13 if label in chart.highlight else 7 for label in labels]
-        colors = [ACCENT if label in chart.highlight else PRIMARY for label in labels]
-        fig.add_trace(go.Scatter(x=labels, y=values, mode="lines+markers", line=dict(color=PRIMARY, width=3),
+        colors = [pal["accent"] if label in chart.highlight else pal["primary"] for label in labels]
+        fig.add_trace(go.Scatter(x=labels, y=values, mode="lines+markers", line=dict(color=pal["primary"], width=3),
                                  marker=dict(size=sizes, color=colors), hovertemplate="%{x}: %{y:,.0f}<extra></extra>"))
         fig.update_yaxes(rangemode="tozero")
 
     elif kind == "hist":
         fig.add_trace(go.Histogram(x=[float(v) for v in data], nbinsx=chart.extra.get("bins", 20),
-                                   marker=dict(color=SECONDARY, line=dict(color="white", width=1))))
-        fig.add_vline(x=chart.extra["median"], line_dash="dash", line_color=PRIMARY,
+                                   marker=dict(color=pal["secondary"], line=dict(color="#262626" if dark else "white", width=1))))
+        fig.add_vline(x=chart.extra["median"], line_dash="dash", line_color=pal["primary"],
                       annotation_text=f"Median {chart.extra['median']:,.2f}")
 
     elif kind == "box":
         for group, values in zip(data["groups"], data["values"]):
             fig.add_trace(go.Box(y=[float(v) for v in values], name=group, boxpoints=False,
-                                 marker_color=PRIMARY, fillcolor=SECONDARY, line=dict(color=PRIMARY)))
+                                 marker_color=pal["primary"], fillcolor=pal["secondary"], line=dict(color=pal["primary"])))
         fig.update_yaxes(rangemode="tozero")
 
     elif kind == "heatmap":
         fig.add_trace(go.Heatmap(z=data.values.tolist(), x=list(data.columns), y=list(data.index),
-                                 colorscale=[[0, HEAT_LOW], [1, PRIMARY]], texttemplate="%{z:,.0f}",
+                                 colorscale=[[0, pal["heat_low"]], [1, pal["primary"]]], texttemplate="%{z:,.0f}",
                                  colorbar=dict(title="Revenue")))
         fig.update_yaxes(autorange="reversed")
 
     elif kind == "grouped_bar":
         for number, column in enumerate(data.columns):
             fig.add_trace(go.Bar(name=str(column), x=[str(i) for i in data.index],
-                                 y=[float(v) for v in data[column]], marker_color=SERIES_COLORS[number % 4]))
+                                 y=[float(v) for v in data[column]], marker_color=pal["series"][number % 4]))
         fig.update_layout(barmode="group")
         show_legend = True
 
     subtitle = "<br>".join(textwrap.wrap(chart.takeaway, 100))
     fig.update_layout(
-        title=dict(text=f"<b>{chart.title}</b><br><sup>{subtitle}</sup>", x=0, xanchor="left"),
-        template="plotly_white", font=dict(family="Arial, sans-serif", size=13, color=TEXT),
-        xaxis_title=chart.x_label, yaxis_title=chart.y_label, showlegend=show_legend,
-        legend=dict(orientation="h", y=-0.2), margin=dict(t=110, l=70, r=50, b=70), height=470,
+        title=dict(text=f"<b>{chart.title}</b><br><sup><span style='font-weight:normal'>{subtitle}</span></sup>",
+                   x=0, xanchor="left"),
+        template=pal["template"], font=dict(family="Arial, sans-serif", size=13, color=pal["text"]),
+        xaxis_title=None if is_donut else chart.x_label, yaxis_title=None if is_donut else chart.y_label,
+        showlegend=show_legend, legend=dict(orientation="h", y=-0.2),
+        margin=dict(t=110, l=70, r=50, b=70), height=470,
     )
+    if dark:
+        fig.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+        fig.update_xaxes(gridcolor=pal["grid"], zerolinecolor=pal["grid"])
+        fig.update_yaxes(gridcolor=pal["grid"], zerolinecolor=pal["grid"])
     return fig

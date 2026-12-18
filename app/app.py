@@ -21,7 +21,7 @@ from src.insights import build_insights, build_recommendations, compute_facts, r
 # ---------- Settings ----------
 AUTHOR_NAME = "Saddam Hussain"
 LINKEDIN_URL = "https://www.linkedin.com/in/saddam-hussain2008"
-GITHUB_URL = ""  # paste your GitHub profile or repository link here after Stage 10
+GITHUB_URL = "https://github.com/saddamhussainmalik182-ui/Cafe-sales-Analytics-Dassboard"
 DATA_FILE = ROOT / "data" / "processed" / "cafe_sales_features.csv"
 LOGO_FILE = ROOT / "assets" / "logo.png"  # optional
 FILTER_KEYS = ["f_dates", "f_undated", "f_category", "f_item", "f_location", "f_payment"]
